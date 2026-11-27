@@ -1,0 +1,19 @@
+# Dependencies & Build
+node_modules/
+frontend/dist/
+backend/target/
+backend/.mvn/
+*.log
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local H2 DB files
+backend/data/

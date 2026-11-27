@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: promptforge-backend
+  datasource:
+    url: jdbc:h2:file:./data/promptforge;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+promptforge:
+  cors:
+    allowed-origins: ${PROMPTFORGE_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  ai:
+    llm:
+      provider: ${PROMPTFORGE_LLM_PROVIDER:auto}
+      api-key: ${PROMPTFORGE_LLM_API_KEY:}
+      base-url: ${PROMPTFORGE_LLM_BASE_URL:https://api.openai.com/v1}
+      model: ${PROMPTFORGE_LLM_MODEL:gpt-4o-mini}
+      connect-timeout-ms: 10000
+      read-timeout-ms: 45000
+    image:
+      provider: ${PROMPTFORGE_IMAGE_PROVIDER:auto}
+      api-key: ${PROMPTFORGE_IMAGE_API_KEY:}
+      base-url: ${PROMPTFORGE_IMAGE_BASE_URL:}
+      model: ${PROMPTFORGE_IMAGE_MODEL:dall-e-3}
+      connect-timeout-ms: 10000
+      read-timeout-ms: 90000
+
+logging:
+  level:
+    com.promptforge: INFO
